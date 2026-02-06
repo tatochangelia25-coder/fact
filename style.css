@@ -1,0 +1,67 @@
+body, html {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    overflow: hidden; background: #000;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+#map-world {
+    position: absolute;
+    width: 2800px;
+    cursor: grab;
+    will-change: transform;
+    transform: translate(-500px, -200px);
+}
+
+#bg-image { width: 100%; display: block; pointer-events: none; }
+
+.star {
+    position: absolute;
+    font-size: 2.5rem;
+    cursor: pointer;
+    filter: drop-shadow(0 0 10px currentColor);
+    animation: twinkle 3s infinite ease-in-out;
+    z-index: 10;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.c1 { color: #ff0055; } .c2 { color: #00f2ff; }
+.c3 { color: #ffeb3b; } .c4 { color: #70ff00; } .c5 { color: #be4dff; }
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+.hub {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+    padding: 15px 35px; border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.2);
+    z-index: 1000;
+}
+
+.hub-icons { display: flex; gap: 30px; color: white; white-space: nowrap; }
+.hub-icons span { cursor: pointer; font-size: 0.9rem; letter-spacing: 1px; }
+
+.modal {
+    display: none; position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: #000; z-index: 9999;
+    overflow-y: auto;
+}
+
+.modal-content { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.modal-img { width: 100%; max-height: 60vh; object-fit: cover; border-bottom: 1px solid #222; }
+.modal-text { max-width: 700px; padding: 60px 25px; color: #fff; text-align: center; }
+.modal-text h2 { font-size: 2.5rem; margin-bottom: 10px; }
+.poem-text { white-space: pre-wrap; line-height: 1.8; font-size: 1.2rem; color: #ccc; margin-top: 30px; }
+
+.close-btn {
+    position: fixed; right: 25px; top: 15px;
+    font-size: 4rem; color: white; cursor: pointer;
+    z-index: 10001; text-shadow: 0 0 15px #000;
+}

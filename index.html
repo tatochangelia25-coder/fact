@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Digital Poetry Magazine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app">
+        <div id="map-world">
+            <img src="https://i.imgur.com/3L6LQXe.png" id="bg-image">
+            <div id="stars-layer"></div>
+        </div>
+
+        <div class="hub">
+            <div class="hub-icons">
+                <span onclick="openModal('concept')">👁️ კონცეფცია</span>
+                <span onclick="openModal('contact')">✉️ კონტაქტი</span>
+                <span onclick="openModal('media')">🎬 მედია</span>
+            </div>
+        </div>
+
+        <div id="modal" class="modal">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modal-content" class="modal-content"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
